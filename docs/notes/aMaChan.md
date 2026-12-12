@@ -144,21 +144,21 @@
 
 <div class="longying-cover longying-cover--trio">
 
-<img src="../2026/P5.png" alt="小海女">
-<img src="../2026/P7.png" alt="小海女">
-<img src="../2026/P8.png" alt="小海女">
-<img src="../2026/P9.png" alt="小海女">
-<img src="../2026/P20.png" alt="小海女">
-<img src="../2026/P22.png" alt="小海女">
-<img src="../2026/P47.png" alt="小海女">
-<img src="../2026/P48.png" alt="小海女">
-<img src="../2026/P49.png" alt="小海女">
-<img src="../2026/P52.png" alt="小海女">
-<img src="../2026/P53.png" alt="小海女">
-<img src="../2026/P54.png" alt="小海女">
-<img src="../2026/P55.png" alt="小海女">
-<img src="../2026/P56.png" alt="小海女">
-<img src="../2026/P57.png" alt="小海女">
+<img src="../2026/P5.jpg" alt="小海女">
+<img src="../2026/P7.jpg" alt="小海女">
+<img src="../2026/P8.jpg" alt="小海女">
+<img src="../2026/P9.jpg" alt="小海女">
+<img src="../2026/P20.jpg" alt="小海女">
+<img src="../2026/P22.jpg" alt="小海女">
+<img src="../2026/P47.jpg" alt="小海女">
+<img src="../2026/P48.jpg" alt="小海女">
+<img src="../2026/P49.jpg" alt="小海女">
+<img src="../2026/P52.jpg" alt="小海女">
+<img src="../2026/P53.jpg" alt="小海女">
+<img src="../2026/P54.jpg" alt="小海女">
+<img src="../2026/P55.jpg" alt="小海女">
+<img src="../2026/P56.jpg" alt="小海女">
+<img src="../2026/P57.jpg" alt="小海女">
 
 </div>
 
