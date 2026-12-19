@@ -1,4 +1,4 @@
-# 冬月清平 2026.11
+# 冬月清平 2026.11-.12
 
 <style>
   .photo-row {
@@ -223,6 +223,25 @@
 <div class="photo-row">
 
 <img src="../winter/P5-3.jpg" alt="風にのって">
+
+</div>
+
+## 2026.12.19
+下雪啦，yukida，真好。每次下雪，我首先想起的是clannad，龙与虎这类动画。接着会想起我印象中从小到大经历过的雪，小学时候，大学时光。这些美好时光总能让我会心一笑。
+
+<div class="photo-row photo-row--trio">
+
+<img src="../winter/P6-1.jpg" alt="初雪">
+<img src="../winter/P6-3.jpg" alt="初雪">
+<img src="../winter/P6-6.jpg" alt="初雪">
+
+</div>
+
+<div class="photo-row photo-row--trio">
+
+<img src="../winter/P6-2.jpg" alt="初雪">
+<img src="../winter/P6-4.jpg" alt="初雪">
+<img src="../winter/P6-5.jpg" alt="初雪">
 
 </div>
 
