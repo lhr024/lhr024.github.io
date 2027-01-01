@@ -1,9 +1,3 @@
-function kalxrSiteUrl(path) {
-  var base = document.querySelector("base");
-  var root = base ? base.href : location.origin + "/";
-  return new URL(path, root).href;
-}
-
 function initKalxrHome() {
   var homepage = document.querySelector(".kalxr-homepage");
   if (!homepage || homepage.dataset.kalxrHomeInit === "true") {
@@ -11,6 +5,7 @@ function initKalxrHome() {
   }
   homepage.dataset.kalxrHomeInit = "true";
 
+  /* 背景图淡入：主页用这张可预加载的图，内页用 extra.css 里的固定背景 */
   var bgWrap = homepage.querySelector(".kalxr-page-bg");
   var bgImg = homepage.querySelector(".kalxr-page-bg-img");
   if (bgImg && bgWrap) {
@@ -32,27 +27,21 @@ function initKalxrHome() {
     }
   }
 
-  var scrollHint = document.getElementById("kalxrScrollHint");
-  var modal = document.getElementById("kalxrModal");
-  var card = document.getElementById("kalxrCard");
-  var cardTitle = document.getElementById("kalxrCardTitle");
-  var cardText = document.getElementById("kalxrCardText");
-  var cardLink = document.getElementById("kalxrCardLink");
-  var cardClose = document.getElementById("kalxrCardClose");
+  /* 标题与打字机副标题 */
+  var mainTitleEl = homepage.querySelector(".kalxr-main-title");
+  if (mainTitleEl && homepage.dataset.kalxrTitle) {
+    mainTitleEl.textContent = homepage.dataset.kalxrTitle;
+  }
+
   var line1El = document.getElementById("kalxrLine1");
   var line2El = document.getElementById("kalxrLine2");
   var cursorEl = document.getElementById("kalxrCursor");
 
-  var homepage = document.querySelector(".kalxr-homepage");
   var subtitleLines = [
-    (homepage && homepage.dataset.kalxrLine1) || "希望我的故事",
-    (homepage && homepage.dataset.kalxrLine2) || "能带给你力量"
+    homepage.dataset.kalxrLine1 || "希望我的故事",
+    homepage.dataset.kalxrLine2 || "能带给你力量"
   ];
 
-  var mainTitleEl = document.querySelector(".kalxr-main-title");
-  if (mainTitleEl && homepage && homepage.dataset.kalxrTitle) {
-    mainTitleEl.textContent = homepage.dataset.kalxrTitle;
-  }
   var subtitleTimer;
   var subtitlePhase = "line1";
   var subtitleIndex = 0;
@@ -161,96 +150,6 @@ function initKalxrHome() {
       return;
     }
   }
-
-  var blocks = {
-    interests: {
-      title: "爱好",
-      text: "这里记录我感兴趣的万事万物。",
-      link: kalxrSiteUrl("interests/"),
-      color: "#e30512"
-    },
-    notes: {
-      title: "随笔",
-      text: "一些随想、记录与碎片文字。",
-      link: kalxrSiteUrl("notes/"),
-      color: "#facd01"
-    },
-    photos: {
-      title: "Nikon记忆",
-      text: "生命中总有美好时刻值得记录。",
-      link: kalxrSiteUrl("photos/"),
-      color: "#044ea2"
-    },
-    about: {
-      title: "关于我",
-      text: "你好，我是 KALXR。",
-      link: kalxrSiteUrl("about/"),
-      color: "#ffffff"
-    }
-  };
-
-  function openBlock(key) {
-    var data = blocks[key];
-    if (!data || !modal || !card) {
-      return;
-    }
-
-    cardTitle.textContent = data.title;
-    cardText.textContent = data.text;
-    cardLink.href = data.link;
-    card.style.background = data.color;
-    cardTitle.style.color = key === "notes" || key === "about" ? "#111" : "#fff";
-    cardText.style.color = key === "notes" || key === "about" ? "#333" : "rgba(255,255,255,0.92)";
-    cardLink.style.color = key === "notes" || key === "about" ? "#111" : "#fff";
-    cardLink.style.borderColor = key === "notes" || key === "about" ? "#111" : "#fff";
-    cardClose.style.color = key === "notes" || key === "about" ? "#111" : "#fff";
-    modal.classList.add("active");
-  }
-
-  function closeModal() {
-    if (modal) {
-      modal.classList.remove("active");
-    }
-  }
-
-  document.querySelectorAll("[data-kalxr-block]").forEach(function (block) {
-    block.addEventListener("click", function () {
-      openBlock(block.getAttribute("data-kalxr-block"));
-    });
-  });
-
-  document.querySelectorAll("[data-kalxr-link]").forEach(function (block) {
-    block.addEventListener("click", function () {
-      window.location.href = kalxrSiteUrl(block.getAttribute("data-kalxr-link"));
-    });
-  });
-
-  if (scrollHint) {
-    scrollHint.addEventListener("click", function () {
-      var target = document.getElementById("kalxrMondrian");
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
-      }
-    });
-  }
-
-  if (cardClose) {
-    cardClose.addEventListener("click", closeModal);
-  }
-
-  if (modal) {
-    modal.addEventListener("click", function (event) {
-      if (event.target === modal) {
-        closeModal();
-      }
-    });
-  }
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      closeModal();
-    }
-  });
 
   resetSubtitleLines();
   subtitleLoop();

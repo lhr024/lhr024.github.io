@@ -2,7 +2,6 @@
 title: 关于我KALXR
 hide:
   - toc
-  - navigation
   - title
 ---
 
@@ -22,55 +21,47 @@ hide:
   </picture>
 </div>
 
-<section class="kalxr-section kalxr-hero" id="kalxrHero">
-  <div class="kalxr-hero-overlay"></div>
-  <div class="kalxr-hero-content">
+<div class="kalxr-home-wrap">
+
+  <header class="kalxr-module kalxr-intro">
     <h1 class="kalxr-main-title">关于我KALXR</h1>
     <div class="kalxr-subtitle">
       <p class="kalxr-subtitle-line" id="kalxrLineWrap">
         <span class="kalxr-subtitle-part" id="kalxrLine1"></span><span class="kalxr-subtitle-part" id="kalxrLine2"></span><span class="kalxr-typing-cursor" id="kalxrCursor"></span>
       </p>
     </div>
-  </div>
-  <div class="kalxr-scroll-hint" id="kalxrScrollHint">
-    <span>向下探索</span>
-    <div class="kalxr-arrow"></div>
-  </div>
-</section>
+  </header>
 
-<section class="kalxr-section kalxr-mondrian" id="kalxrMondrian">
-  <div class="kalxr-mondrian-grid">
-    <div class="kalxr-block kalxr-red" data-kalxr-block="interests">
+  <section class="kalxr-modules">
+    <a class="kalxr-module kalxr-module--red" href="interests/">
+      <span class="kalxr-module__tag">01</span>
       <h2>爱好</h2>
-    </div>
-    <div class="kalxr-block kalxr-deco-a"></div>
-    <div class="kalxr-block kalxr-deco-b"></div>
-    <div class="kalxr-block kalxr-yellow" data-kalxr-block="notes">
-      <h2>随笔</h2>
-    </div>
-    <div class="kalxr-block kalxr-blue" data-kalxr-block="photos">
-      <h2>Nikon记忆</h2>
-    </div>
-    <div class="kalxr-block kalxr-white" data-kalxr-block="about">
-      <h2>关于我</h2>
-    </div>
-    <div class="kalxr-block kalxr-black" data-kalxr-link="interests/">
-      <h2>进入 →</h2>
-    </div>
-    <div class="kalxr-block kalxr-deco-c"></div>
-  </div>
-</section>
-
-<div class="kalxr-modal" id="kalxrModal">
-  <div class="kalxr-card" id="kalxrCard">
-    <button class="kalxr-card-close" id="kalxrCardClose" type="button">&times;</button>
-    <h3 id="kalxrCardTitle"></h3>
-    <p id="kalxrCardText"></p>
-    <a class="kalxr-card-link" id="kalxrCardLink" href="#">
-      <span>进入</span>
-      <span>→</span>
+      <p>这里记录我感兴趣的万事万物。</p>
+      <span class="kalxr-module__more">进入 →</span>
     </a>
-  </div>
+
+    <a class="kalxr-module kalxr-module--yellow" href="notes/">
+      <span class="kalxr-module__tag">02</span>
+      <h2>随笔</h2>
+      <p>一些随想、记录与碎片文字。</p>
+      <span class="kalxr-module__more">进入 →</span>
+    </a>
+
+    <a class="kalxr-module kalxr-module--blue" href="photos/">
+      <span class="kalxr-module__tag">03</span>
+      <h2>Nikon记忆</h2>
+      <p>生命中总有美好时刻值得记录。</p>
+      <span class="kalxr-module__more">进入 →</span>
+    </a>
+
+    <a class="kalxr-module kalxr-module--ink" href="about/">
+      <span class="kalxr-module__tag">04</span>
+      <h2>关于我</h2>
+      <p>你好，我是 KALXR。</p>
+      <span class="kalxr-module__more">进入 →</span>
+    </a>
+  </section>
+
 </div>
 
 </div>
