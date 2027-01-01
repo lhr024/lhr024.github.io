@@ -77,8 +77,41 @@ function getKalxrPath() {
   return path;
 }
 
-function isKalxrImmersivePage(path) {
-  return path === "/" || path.indexOf("/secret/") === 0;
+/* 启动页（整屏沉浸）只保留在 /secret/ 下；主页直接进入正题 */
+function isKalxrSplashPage(path) {
+  return path.indexOf("/secret/") === 0;
+}
+
+function isKalxrHomePage(path) {
+  return path === "/";
+}
+
+/* 顶部阅读进度条（范例博客风格） */
+function updateKalxrProgress() {
+  var bar = document.getElementById("kalxr-progress");
+  if (!bar) {
+    return;
+  }
+
+  var root = document.documentElement;
+  var scrollable = root.scrollHeight - window.innerHeight;
+  var ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+  ratio = Math.min(1, Math.max(0, ratio));
+  bar.style.width = (ratio * 100).toFixed(2) + "%";
+}
+
+function initKalxrProgress() {
+  if (!document.getElementById("kalxr-progress")) {
+    var bar = document.createElement("div");
+    bar.id = "kalxr-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+
+    window.addEventListener("scroll", updateKalxrProgress, { passive: true });
+    window.addEventListener("resize", updateKalxrProgress, { passive: true });
+  }
+
+  updateKalxrProgress();
 }
 
 function initKalxrSecretCode() {
@@ -123,19 +156,22 @@ function initKalxrSecretCode() {
 
 function initKalxrPage() {
   var path = getKalxrPath();
-  var isImmersive = isKalxrImmersivePage(path);
+  var isSplash = isKalxrSplashPage(path);
+  var isDirectHome = isKalxrHomePage(path);
 
-  document.body.classList.toggle("kalxr-home", isImmersive);
+  document.body.classList.toggle("kalxr-home", isSplash);
+  document.body.classList.toggle("kalxr-direct", isDirectHome);
 
   var topic = document.querySelector('[data-md-component="header-topic"]');
   if (topic) {
-    topic.style.display = isImmersive ? "none" : "";
+    topic.style.display = isSplash ? "none" : "";
   }
 
   if (document.querySelector(".kalxr-homepage") && typeof initKalxrHome === "function") {
     initKalxrHome();
   }
 
+  initKalxrProgress();
   initKalxrSecretCode();
   initKalxrMobileNav();
   initKalxrAudio();

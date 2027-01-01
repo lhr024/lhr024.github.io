@@ -10,6 +10,80 @@
   --kalxr-dark-link: #6eb4ff;
 }
 
+/* ==================================================================
+   全站背景图 + 半透明模块（学习 sgethan.github.io/blog 的卡片风格）
+   背景整页固定，内容以半透明「模块」浮在背景之上，文字可透出背景
+   ================================================================== */
+body:not(.kalxr-home) {
+  --kalxr-cover: url("../theme.webp");
+  --kalxr-panel-bg: rgba(255, 255, 255, 0.56);
+  --kalxr-panel-bg-hover: rgba(255, 255, 255, 0.7);
+  --kalxr-panel-border: rgba(255, 255, 255, 0.62);
+  --kalxr-panel-shadow: 0 3px 8px 6px rgba(7, 17, 27, 0.07);
+  --kalxr-panel-shadow-hover: 0 10px 26px 6px rgba(7, 17, 27, 0.16);
+  --kalxr-panel-fg: rgba(26, 26, 26, 0.9);
+  --kalxr-chrome-bg: rgba(255, 255, 255, 0.56);
+  --kalxr-chrome-border: rgba(0, 0, 0, 0.08);
+}
+
+body[data-md-color-scheme="slate"]:not(.kalxr-home) {
+  --kalxr-panel-bg: rgba(24, 24, 32, 0.55);
+  --kalxr-panel-bg-hover: rgba(30, 30, 40, 0.7);
+  --kalxr-panel-border: rgba(255, 255, 255, 0.14);
+  --kalxr-panel-shadow: 0 3px 8px 6px rgba(0, 0, 0, 0.3);
+  --kalxr-panel-shadow-hover: 0 10px 26px 6px rgba(0, 0, 0, 0.42);
+  --kalxr-panel-fg: rgba(236, 236, 236, 0.9);
+  --kalxr-chrome-bg: rgba(20, 20, 28, 0.55);
+  --kalxr-chrome-border: rgba(255, 255, 255, 0.1);
+}
+
+@media screen and (max-width: 768px) {
+  body:not(.kalxr-home) {
+    --kalxr-cover: url("../theme1.webp");
+  }
+}
+
+/* 固定背景层（主页由 index.md 里的 .kalxr-page-bg 承担，见 home.css） */
+body:not(.kalxr-home):not(.kalxr-direct)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--kalxr-cover);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 阅读进度条 */
+#kalxr-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1300;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--kalxr-red) 0%,
+    var(--kalxr-yellow) 50%,
+    var(--kalxr-blue) 100%
+  );
+  pointer-events: none;
+  transition: width 0.12s linear;
+}
+
+body.kalxr-home #kalxr-progress {
+  display: none;
+}
+
+/* 顶栏与标签栏：半透明 + 背景虚化，透出背景图 */
+body:not(.kalxr-home) .md-header,
+body:not(.kalxr-home) .md-tabs {
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+}
+
 /* 隐藏顶部搜索框 */
 [data-md-component="search"],
 .md-search,
@@ -196,23 +270,22 @@ body[data-md-color-scheme="slate"] .kalxr-secret-code:focus {
 /* ========== 内页：浅色模式 ========== */
 body[data-md-color-scheme="default"]:not(.kalxr-home) {
   --md-default-bg-color: var(--kalxr-cream);
-  --md-default-fg-color: var(--kalxr-ink);
+  --md-default-fg-color: rgba(26, 26, 26, 0.9);
   --md-accent-fg-color: var(--kalxr-red);
   --md-typeset-a-color: var(--kalxr-blue);
 }
 
 body[data-md-color-scheme="default"]:not(.kalxr-home) .md-header {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  background: var(--kalxr-chrome-bg);
+  box-shadow: 0 1px 0 var(--kalxr-chrome-border);
 }
 
 body[data-md-color-scheme="default"]:not(.kalxr-home) .md-tabs {
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--kalxr-chrome-bg);
 }
 
 body[data-md-color-scheme="default"]:not(.kalxr-home) .md-main {
-  background: var(--kalxr-cream);
+  background: transparent;
 }
 
 body[data-md-color-scheme="default"]:not(.kalxr-home) .md-tabs__link--active {
@@ -263,23 +336,22 @@ body[data-md-color-scheme="default"]:not(.kalxr-home) .md-nav__link--active {
 /* ========== 内页：深色模式 ========== */
 body[data-md-color-scheme="slate"]:not(.kalxr-home) {
   --md-default-bg-color: var(--kalxr-dark-bg);
-  --md-default-fg-color: var(--kalxr-dark-fg);
+  --md-default-fg-color: rgba(236, 236, 236, 0.9);
   --md-accent-fg-color: var(--kalxr-yellow);
   --md-typeset-a-color: var(--kalxr-dark-link);
 }
 
 body[data-md-color-scheme="slate"]:not(.kalxr-home) .md-header {
-  background: rgba(28, 28, 36, 0.92);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: var(--kalxr-chrome-bg);
+  box-shadow: 0 1px 0 var(--kalxr-chrome-border);
 }
 
 body[data-md-color-scheme="slate"]:not(.kalxr-home) .md-tabs {
-  background: rgba(28, 28, 36, 0.88);
+  background: var(--kalxr-chrome-bg);
 }
 
 body[data-md-color-scheme="slate"]:not(.kalxr-home) .md-main {
-  background: var(--kalxr-dark-bg);
+  background: transparent;
 }
 
 body[data-md-color-scheme="slate"]:not(.kalxr-home) .md-tabs__link--active {
@@ -353,7 +425,18 @@ body:not(.kalxr-home) .md-header::after {
 body:not(.kalxr-home) .md-content {
   max-width: 52rem;
   margin: 0 auto;
-  padding: 1.5rem 1.2rem 3rem;
+  padding: 1.5rem 1.7rem 2.6rem;
+  background: var(--kalxr-panel-bg);
+  border: 1px solid var(--kalxr-panel-border);
+  border-radius: 12px;
+  box-shadow: var(--kalxr-panel-shadow);
+  backdrop-filter: blur(16px) saturate(1.08);
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+}
+
+/* 文字略带透明，可以透出下方背景图 */
+body:not(.kalxr-home) .md-typeset {
+  color: var(--kalxr-panel-fg);
 }
 
 body:not(.kalxr-home) .md-typeset h1 {
@@ -404,7 +487,9 @@ body:not(.kalxr-home) .md-nav__link--active {
 }
 
 body:not(.kalxr-home) .md-footer {
-  background: var(--kalxr-ink);
+  background: rgba(26, 26, 26, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: rgba(255, 255, 255, 0.75);
 }
 
